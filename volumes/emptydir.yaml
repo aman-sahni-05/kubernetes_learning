@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: emptydir-pod
+spec:
+  containers:
+    - name: writer
+      image: busybox
+      command: ["sh","-c","echo 'persistent programmer' > /shared/message.txt && sleep 3600"]
+      volumeMounts:
+        - name: shared-storage
+          mountPath: /shared
+    - name: reader
+      image: busybox
+      command: ["sh","-c","cat /shared/message.txt && sleep 3600"]
+      volumeMounts:
+        - name: shared-storage
+          mountPath: /shared
+  volumes:
+  - name: shared-storage
+    emptyDir: {}

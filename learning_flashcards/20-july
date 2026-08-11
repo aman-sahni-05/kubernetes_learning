@@ -1,0 +1,5 @@
+kubectl get all								-	return all the objects running in the current cluster
+kubectl set image deploy/dep-nginx nginx=nginx:1.9.2			- 	change the image
+kubectl rollout history deploy/dep-nginx 				- 	to get rollout history
+kubectl rollout history deploy/dep-nginx 				- 	to rollback to previous version
+ 			

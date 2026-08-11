@@ -1,0 +1,17 @@
+apiVersion: v1                       #api version use to understand the object
+kind: ReplicationController          #its a resource, here we have legacy resource - ReplicationController
+metadata:                            #info about rc object, like name of rc object & labels attached to RC object itself
+  name: ngnix-rc
+  labels:
+    env: demo
+spec:                                #desired state- What you want this RC to actually do 
+  template:                          #the pod template, everything under here describe what each pod should look like.
+    metadata:                        #metdata for the pod
+      labels:
+        env: demo
+      name: nginx
+    spec:                            #the actual pod spec
+      containers:                    #list of containers in the pod
+      - image: nginx
+        name: nginx
+  replicas: 3                        #how many pod coplies rc should be running all the time
